@@ -1,0 +1,190 @@
+.betSpotChip {
+  --betSpotChipScale: 1;
+  --betSpotChipOffsetX: 1px;
+  z-index: 1;
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: 26px;
+  height: 26px;
+  transform: translateX(calc(-50% + var(--betSpotChipOffsetX))) scale(var(--betSpotChipScale));
+  transform-origin: center top;
+}
+
+.betSpotChip_isRectangularBonusIndicator {
+  top: 15%;
+  border: 2px solid #0000004D;
+  border-radius: 50%;
+}
+
+.betSpotChip__base,
+.betSpotChip__falling {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  touch-action: none;
+}
+
+.betSpotChip__base {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.betSpotChip__falling {
+  opacity: 0;
+  transform: scale3d(3, 3, 3);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.betSpotChip__falling_animate {
+  animation: chipDropAnimation 90ms var(--core-timing-function-deceleration) forwards 1;
+}
+
+@media (--core-media-portrait) {
+  .betSpotChip_isBonusIndicator {
+    --betSpotChipScale: 1.01;
+  }
+
+  .betSpotChip_isRectangularBonusIndicator {
+    --betSpotChipOffsetX: 16px;
+    --betSpotChipScale: 0.85;
+    top: 11%;
+  }
+}
+
+@media (--core-media-portrait) and (--game-media-larger-than-narrow) {
+  .betSpotChip {
+    --betSpotChipScale: 1.11;
+  }
+
+  .betSpotChip.betSpotChip_isRectangularBonusIndicator {
+    --betSpotChipOffsetX: 19px;
+    --betSpotChipScale: 0.93;
+    top: 14%;
+  }
+}
+
+@media (--core-media-portrait) and (--core-media-larger-than-narrow) {
+  .betSpotChip {
+    --betSpotChipScale: 1.15;
+    --betSpotChipOffsetX: 2px;
+  }
+}
+
+@media (--core-media-landscape) and (--core-media-larger-than-medium) {
+  .betSpotChip {
+    --betSpotChipScale: 0.56;
+  }
+
+  .betSpotChip_isRectangularBonusIndicator {
+    --betSpotChipScale: 0.75;
+    --betSpotChipOffsetX: 20px;
+    top: 12%;
+  }
+}
+
+/* 620px Resolution */
+/* 900px X 375px Resolution */
+/* 900px X 567px Resolution */
+@media (--core-media-landscape) and (--core-media-larger-than-medium) and (--game-media-smaller-than-wide) {
+  .betSpotChip {
+    --betSpotChipScale: 0.85;
+    --betSpotChipOffsetX: 0px;
+  }
+
+  .betSpotChip_fromHelp {
+    --betSpotChipScale: 0.55;
+  }
+
+  .betSpotChip_isRectangularBonusIndicator {
+    --betSpotChipOffsetX: 16px;
+  }
+}
+
+@media (--core-media-landscape) and (--core-media-smaller-than-medium) {
+  .betSpotChip {
+    --betSpotChipScale: 0.75;
+    --betSpotChipOffsetX: 1px;
+  }
+
+  .betSpotChip_fromHelp {
+    --betSpotChipScale: 0.55;
+  }
+
+  .betSpotChip_isBonusIndicator {
+    --betSpotChipScale: 0.56;
+  }
+
+  .betSpotChip_isRectangularBonusIndicator {
+    --betSpotChipScale: 0.85;
+    --betSpotChipOffsetX: 16px;
+    top: 12%;
+  }
+}
+
+@media (--core-media-larger-than-wide) {
+  .betSpotChip {
+    --betSpotChipScale: 0.94;
+    --betSpotChipOffsetX: 1px;
+  }
+
+  .betSpotChip.betSpotChip_fromHelp {
+    --betSpotChipScale: 1.3;
+  }
+
+  .betSpotChip_isBonusIndicator {
+    --betSpotChipScale: 0.77;
+  }
+}
+
+@media (--core-media-larger-than-medium-wide) {
+  .betSpotChip {
+    --betSpotChipScale: 1.17;
+  }
+
+  .betSpotChip_isBonusIndicator {
+    --betSpotChipScale: 1;
+  }
+}
+
+@media (--core-media-larger-than-extra-wide) {
+  .betSpotChip {
+    --betSpotChipScale: 1.72;
+    --betSpotChipOffsetX: 2px;
+  }
+
+  .betSpotChip_isBonusIndicator {
+    --betSpotChipScale: 1.36;
+  }
+}
+
+@media (--core-media-larger-than-extra-extra-wide) {
+  .betSpotChip {
+    --betSpotChipScale: 2;
+  }
+
+  .betSpotChip_isBonusIndicator {
+    --betSpotChipScale: 1.47;
+  }
+}
+
+@media (--game-media-taller-device) {
+  .betSpotChip {
+    --betSpotChipScale: 1.38;
+    --betSpotChipOffsetX: 1px;
+  }
+
+  .betSpotChip_isRectangularBonusIndicator {
+    --betSpotChipScale: 0.9;
+    --betSpotChipOffsetX: 20px;
+    top: 13%;
+    border: 3px solid #0000004D;
+    border-radius: 50%;
+  }
+}
+
+@keyframes chipDropAnimation {
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}

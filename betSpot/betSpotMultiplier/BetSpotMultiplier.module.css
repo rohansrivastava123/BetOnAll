@@ -1,0 +1,227 @@
+.betSpotMultiplier {
+  --betSpotMultiplierScale: 1;
+  --betSpotMultiplierOffsetY: -80%;
+  --betSpotMultiplierOffsetX: 0%;
+  z-index: 2;
+  position: absolute;
+  transform: translate(var(--betSpotMultiplierOffsetX), var(--betSpotMultiplierOffsetY))
+    scale(var(--betSpotMultiplierScale)) rotate(15deg);
+  right: 0;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.betSpotMultiplier_disabled:not(.betSpotMultiplier_hasChip) {
+  filter: brightness(0.5);
+}
+
+.betSpotMultiplier_fromHelp,
+.betSpotMultiplier_isMultiplierAnimated,
+.betSpotMultiplier_isMultiplierPlanted:not(.betSpotMultiplier_isBonusTransition) {
+  opacity: 1;
+}
+
+.betSpotMultiplier_isMultiplierAnimated {
+  animation: multiplierPlanting 0.5s ease-in-out forwards 1;
+}
+
+@media (--core-media-landscape) and (--core-media-smaller-than-wide) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetY: -36%;
+  }
+
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierOffsetY: -40%;
+  }
+}
+
+@media (--core-media-landscape) and (--game-media-larger-than-600) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetX: 34%;
+    --betSpotMultiplierScale: 0.64;
+  }
+
+  .betSpotMultiplier_isBonusIndicator {
+    --betSpotMultiplierOffsetY: -39%;
+    --betSpotMultiplierOffsetX: 36%;
+    --betSpotMultiplierScale: 0.48;
+  }
+}
+
+@media (--core-media-landscape) and (--game-media-smaller-than-600) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetX: 36%;
+    --betSpotMultiplierScale: 0.62;
+  }
+
+  .betSpotMultiplier_isBonusIndicator {
+    --betSpotMultiplierOffsetY: -39%;
+    --betSpotMultiplierOffsetX: 38%;
+    --betSpotMultiplierScale: 0.46;
+  }
+}
+
+@media (--core-media-landscape) and (--core-media-larger-than-medium) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetX: 36%;
+    --betSpotMultiplierScale: 0.53;
+  }
+
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierScale: 0.5;
+  }
+}
+
+@media (--core-media-landscape) and (--game-media-larger-than-extra-medium) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetX: 39%;
+    --betSpotMultiplierScale: 0.7;
+  }
+
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierScale: 0.45;
+  }
+}
+
+@media (--core-media-landscape) and (--game-media-larger-than-extra-medium) and (--game-media-smaller-than-height) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetY: -40%;
+    --betSpotMultiplierScale: 0.45;
+  }
+
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierScale: 0.35;
+  }
+}
+
+@media (--core-media-landscape) {
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierOffsetY: -42%;
+    --betSpotMultiplierOffsetX: 44%;
+    --betSpotMultiplierScale: 0.38;
+  }
+}
+
+@media (--core-media-larger-than-wide) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetY: -40%;
+    --betSpotMultiplierOffsetX: 36%;
+    --betSpotMultiplierScale: 0.56;
+  }
+
+  .betSpotMultiplier_isBonusIndicator {
+    --betSpotMultiplierScale: calc(0.56 * var(--betting-grid-media-larger-than-wide-scale));
+  }
+
+  .betSpotMultiplier.betSpotMultiplier_fromHelp {
+    --betSpotMultiplierOffsetY: -28%;
+    --betSpotMultiplierOffsetX: 38%;
+    --betSpotMultiplierScale: 0.9;
+  }
+}
+
+@media (--core-media-larger-than-medium-wide) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetY: -36%;
+    --betSpotMultiplierOffsetX: 36%;
+    --betSpotMultiplierScale: 0.72;
+  }
+
+  .betSpotMultiplier_isBonusIndicator {
+    --betSpotMultiplierOffsetY: -36%;
+    --betSpotMultiplierOffsetX: 39%;
+    --betSpotMultiplierScale: calc(0.72 * var(--betting-grid-media-larger-than-medium-wide-scale));
+  }
+}
+
+@media (--core-media-larger-than-extra-wide) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetY: -28%;
+    --betSpotMultiplierOffsetX: 25%;
+    --betSpotMultiplierScale: 1.05;
+  }
+
+  .betSpotMultiplier_isBonusIndicator {
+    --betSpotMultiplierOffsetY: -31%;
+    --betSpotMultiplierOffsetX: 31%;
+    --betSpotMultiplierScale: calc(1.05 * var(--betting-grid-extra-wide-scale));
+  }
+  .betSpotMultiplier.betSpotMultiplier_fromHelp {
+    --betSpotMultiplierOffsetX: 40%;
+  }
+}
+
+@media (--core-media-larger-than-extra-extra-wide) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetY: -24%;
+    --betSpotMultiplierOffsetX: 24%;
+    --betSpotMultiplierScale: 1.3;
+  }
+
+  .betSpotMultiplier_isBonusIndicator {
+    --betSpotMultiplierOffsetY: -27%;
+    --betSpotMultiplierOffsetX: 30%;
+    --betSpotMultiplierScale: calc(1.3 * var(--betting-grid-extra-extra-wide-scale));
+  }
+  .betSpotMultiplier.betSpotMultiplier_fromHelp {
+    --betSpotMultiplierScale: 0.85;
+  }
+}
+
+@media (--core-media-portrait) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetY: -34%;
+    --betSpotMultiplierOffsetX: 36%;
+    --betSpotMultiplierScale: 0.86;
+  }
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierOffsetY: -38%;
+    --betSpotMultiplierOffsetX: 42%;
+  }
+}
+
+@media (--core-media-portrait) and (--game-media-larger-than-600) {
+  .betSpotMultiplier {
+    --betSpotMultiplierOffsetX: 34%;
+  }
+}
+
+@media (--core-media-portrait) and (--core-media-smaller-than-narrow) {
+  .betSpotMultiplier {
+    --betSpotMultiplierScale: 0.71;
+  }
+}
+
+@media (--core-media-portrait) and (--game-media-smaller-than-narrow) {
+  .betSpotMultiplier {
+    --betSpotMultiplierScale: 0.64;
+  }
+}
+
+@media (--core-media-portrait) and (--game-media-larger-than-narrow) {
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierOffsetY: -34%;
+    --betSpotMultiplierOffsetX: 41%;
+  }
+}
+
+@media (--core-media-portrait) and (--core-media-larger-than-narrow) {
+  .betSpotMultiplier_fromHelp {
+    --betSpotMultiplierOffsetX: 39%;
+    --betSpotMultiplierScale: 0.71;
+  }
+}
+
+@keyframes multiplierPlanting {
+  0%,
+  100% {
+    transform: translate(var(--betSpotMultiplierOffsetX), var(--betSpotMultiplierOffsetY))
+      scale(var(--betSpotMultiplierScale)) rotate(15deg);
+  }
+  50% {
+    transform: translate(var(--betSpotMultiplierOffsetX), var(--betSpotMultiplierOffsetY))
+      scale(calc(var(--betSpotMultiplierScale) * 1.2)) rotate(15deg);
+  }
+}

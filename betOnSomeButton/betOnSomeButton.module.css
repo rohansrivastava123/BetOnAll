@@ -1,0 +1,51 @@
+.betOnSomeButton {
+  --buttonSize: 60px;
+  --centerBackground: #644978;
+  --mainBackground: #4A3264;
+  position: relative;
+  right: 1px;
+  bottom: 0;
+  width: var(--buttonSize);
+  height: var(--buttonSize);
+  margin: -4px;
+  border: none;
+  border-radius: 50%;
+  background: url('./assets/left.svg');
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  cursor: pointer;
+  background-size: 100%;
+  transition-duration: var(--core-duration-swift);
+  transition-property: transform, opacity, visibility;
+  transition-timing-function: var(--core-timing-function-bounsback);
+}
+
+.betOnSomeButton_right {
+  left: 1px;
+  background-image: url('./assets/right.svg');
+}
+@media(--core-media-portrait) and (--core-media-larger-than-narrow) {
+  .betOnSomeButton_right {
+    left: 2px;
+  }
+}
+.betOnSomeButton:not(:disabled):active {
+  transform: scale(0.96);
+  transition-duration: var(--core-duration-swift);
+  transition-timing-function: var(--core-timing-function-snap);
+}
+
+.betOnSomeButton:disabled {
+  transform: scale(0.8);
+  opacity: 0;
+  visibility: hidden;
+  transition-duration: var(--core-duration-regular);
+}
+
+@media (min-width: 1024px) and (min-height: 1024px){
+  .betOnSomeButton{
+    display: none;
+    pointer-events: none;
+  }
+}

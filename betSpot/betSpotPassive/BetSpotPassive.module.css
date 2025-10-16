@@ -1,0 +1,211 @@
+.betSpot {
+  z-index: 2;
+  position: relative;
+  backface-visibility: hidden;
+  line-height: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.betSpot_hasMultiplier {
+  z-index: 3;
+}
+
+.betSpot_disabled {
+  pointer-events: none;
+}
+
+.betSpot::after {
+  z-index: 1;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('./assets/winglow.svg') no-repeat center center;
+  background-size: cover;
+  transform: scale(1.138);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.betSpot_isWinning::after {
+  display: block;
+  animation: winGlowAnimation 1s infinite;
+}
+
+.betSpot_isBonusIndicator.betSpot_isWinning::after {
+  display: block;
+  animation: winGlowAnimation 700ms 3;
+}
+
+.betSpot__svg {
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  visibility: visible;
+  pointer-events: none;
+}
+
+.betSpot_disabled .betSpot__svg {
+  transform: translateZ(0);
+}
+
+.betSpot__svgGroup,
+.betSpot__svgLogo {
+  --logoOffsetX: 0;
+  --logoOffsetY: 0;
+  --logoScale: 1;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.betSpot_isRectangularBonusIndicator .betSpot__svgLogo {
+  --logoOffsetX: -23%;
+  --logoOffsetY: -33%;
+  --logoScale: 0.29;
+}
+
+.betSpot_isRectangularBonusIndicator.betSpot_disabled:not(.betSpot_hasChip) .betSpot__svgLogo {
+  --logoOffsetX: -6%;
+}
+
+.betSpot__svgLogo {
+  --logoHoverScaleFactor: 1;
+}
+
+.betSpot__svgLogo,
+.betSpot_isMultiplierPlanted .betSpot__svgLogo {
+  transform: translate(var(--logoOffsetX), var(--logoOffsetY)) scale(calc(var(--logoScale) * var(--logoHoverScaleFactor)));
+}
+
+.betSpot:not(.betSpot_disabled):active .betSpot__svgGroup {
+  transform: scale(0.92);
+}
+
+.betSpot:not(.betSpot_disabled):active .betSpot__svgGroup,
+.betSpot:not(.betSpot_disabled):active .betSpot__svgLogo {
+  transition-duration: var(--core-duration-swift);
+  transition-timing-function: var(--core-timing-function-snap);
+}
+
+.betSpot_number:not(.betSpot_disabled):active .betSpot__svgLogo {
+  --logoHoverScaleFactor: 0.92;
+}
+
+.betSpot_bonus:not(.betSpot_disabled):active .betSpot__svgLogo {
+  --logoHoverScaleFactor: 1.05;
+}
+
+.betSpot_isMultiplierAnimated .betSpot__svg {
+  animation: multiplierDropAnimation 0.5s ease-in-out forwards 1;
+}
+
+.betSpot_chipDrop .betSpot__svgGroup,
+.betSpot_number.betSpot_chipDrop .betSpot__svgLogo {
+  animation: chipDropSpotAnimation 88ms linear forwards 1;
+}
+
+.betSpot_bonus.betSpot_chipDrop .betSpot__svgLogo {
+  animation: chipDropLogoAnimation 88ms linear forwards 1;
+}
+
+.betSpot__svgDisabledMask,
+.betSpot_bonus.betSpot_isBetsOpenStatus .betSpot__svgDisabledMask,
+.betSpot_bonus.betSpot_isWinning .betSpot__svgDisabledMask {
+  opacity: 0.5;
+  fill: transparent;
+}
+
+.betSpot_disabled:not(.betSpot_hasChip, .betSpot_isBonusIndicator) .betSpot__svgDisabledMask {
+  fill: #000000;
+}
+
+@media (--game-media-taller-device) {
+  .betSpot::after {
+    background-image: url('./assets/winglowTallerDevice.svg');
+    transform: scale(1.095);
+  }
+
+  .betSpot__svgLogo {
+    --logoOffsetX: 5%;
+    --logoOffsetY: -20%;
+    --logoScale: 0.63;
+  }
+
+  .betSpot_bonus .betSpot__svgLogo {
+    --logoScale: 0.61;
+  }
+
+  .betSpot_isRectangularBonusIndicator .betSpot__svgLogo {
+    --logoScale: 0.28;
+  }
+}
+
+@media (pointer: fine) {
+  .betSpot_isHovered .betSpot__svgGroup,
+  .betSpot:hover:not(:active) .betSpot__svgGroup {
+    transform: scale(0.98);
+  }
+
+  .betSpot_isHovered .betSpot__svgGroup,
+  .betSpot_isHovered .betSpot__svgLogo,
+  .betSpot:hover:not(:active) .betSpot__svgGroup,
+  .betSpot:hover:not(:active) .betSpot__svgLogo {
+    transition: transform 88ms ease;
+  }
+
+  .betSpot_number.betSpot_isHovered .betSpot__svgLogo,
+  .betSpot_number:hover:not(:active) .betSpot__svgLogo {
+    --logoHoverScaleFactor: 0.98;
+  }
+
+  .betSpot_bonus.betSpot_isHovered .betSpot__svgLogo,
+  .betSpot_bonus:hover:not(:active) .betSpot__svgLogo {
+    --logoHoverScaleFactor: 0.94;
+  }
+
+  .betSpot_isBetsOpenStatus:hover .betSpot__svgNumPlate,
+  .betSpot_isBetsOpenStatus.betSpot_isHovered .betSpot__svgNumPlate {
+    fill: var(--betSpotNumPlateHoverColor);
+  }
+}
+
+@keyframes multiplierDropAnimation {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes chipDropSpotAnimation {
+  0% {
+    transform: translate(var(--logoOffsetX), var(--logoOffsetY)) scale(calc(var(--logoScale) * 0.92));
+  }
+  100% {
+    transform: translate(var(--logoOffsetX), var(--logoOffsetY)) scale(calc(var(--logoScale) * 0.98));
+  }
+}
+
+@keyframes chipDropLogoAnimation {
+  0% {
+    transform: translate(var(--logoOffsetX), var(--logoOffsetY)) scale(calc(var(--logoScale) * 1));
+  }
+  100% {
+    transform: translate(var(--logoOffsetX), var(--logoOffsetY)) scale(calc(var(--logoScale) * 0.94));
+  }
+}
+
+@keyframes winGlowAnimation {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}

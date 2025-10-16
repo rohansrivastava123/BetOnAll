@@ -1,0 +1,21 @@
+.betOnAll {
+  --borderBackground: var(--game-bet-on-all-button-border);
+}
+
+.betOnAllLabel {
+  display: none;
+}
+
+@media (--core-media-larger-than-extra-wide) {
+  .betOnAll {
+    min-width: 150px;
+  }
+
+  .betOnAll > * {
+    width: 100%;
+  }
+
+  .betOnAllLabel {
+    display: block;
+  }
+}

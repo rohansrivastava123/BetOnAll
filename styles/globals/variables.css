@@ -1,0 +1,87 @@
+/* Game theme */
+:root {
+  --game-accent-background: var(--game-color-accent);
+  --game-background: #0F251C;
+  --game-video-background: linear-gradient(#507233, #0F3B0F);
+  --game-totem-background: linear-gradient(#604220, #362614);
+  --game-board-background: linear-gradient(#593745, #281B27);
+  --game-badge-background: var(--game-color-accent);
+  --game-badge-color-text: var(--core-color-text);
+  --game-bet-on-all-button-border: linear-gradient(90deg, #44CFED, #FEF686);
+  --game-border-background: rgba(255, 255, 255, 0.42);
+  --game-border-radius: 8px;
+  --game-color-accent: var(--core-color-accent);
+  --game-color-away-accent: #99FFFF;
+  --game-color-away-main: #0033EE;
+  --game-color-control-active-state: var(--core-color-state-active-darken);
+  --game-color-control-active: linear-gradient(90deg, rgba(68, 207, 237, 0.8), rgba(254, 246, 134, 0.8));
+  --game-color-control-state: var(--core-color-state-darken);
+  --game-color-control: var(--core-color-background-inverse);
+  --game-color-draw-accent: #33FF88;
+  --game-color-draw-main: #007722;
+  --game-color-focus-ring: var(--core-color-focus-ring);
+  --game-color-home-accent: #FFFF33;
+  --game-color-home-main: #D0AA00;
+  --game-color-radius: 8px;
+  --game-color-tabs-active-header-background: #152B28;
+  --game-color-tabs-header-border: rgba(255, 255, 255, 0.20);
+  --game-color-tabs-content-background: transparent;
+  --game-color-tabs-header-background: #152B28;
+  --game-color-text-active: var(--core-color-text-inverse);
+  --game-color-text: var(--core-color-text);
+  --game-drawer-background: #1B3230;
+  --game-focus-ring: 0 0 0 4px var(--game-color-focus-ring);
+  --game-radiogroup-background: rgba(0, 0, 0, 0.2);
+  --game-color-slider-thumb: #FFFFFF;
+
+  --game-traffic-light-background: #333333;
+  --game-traffic-light-color-inverse: var(--core-color-text-inverse);
+  --game-traffic-light-color: var(--core-color-text);
+  --game-traffic-light-danger: linear-gradient(90deg, #CC4422, #FF5533);
+  --game-traffic-light-default: linear-gradient(89deg, #299456, #29B363);
+  --game-traffic-light-mega: linear-gradient(90deg, #B8AA66, #FFFFCC);
+  --game-traffic-light-warning: linear-gradient(90deg, #EE7722, #FF9911);
+  --game-traffic-light-multiplier: linear-gradient(90deg, #B6A36B, #FAF7C7);
+  --game-traffic-light-totem-one: #32916F;
+  --game-traffic-light-totem-two: #1856A2;
+  --game-traffic-light-board-three: #950C7F;
+  --game-traffic-light-board-five: #A10E0F;
+  --game-traffic-light-win-one: #CB9C18;
+  --game-traffic-light-win-two: #E47700;
+  --game-traffic-light-win-five: #31974B;
+  --game-traffic-light-win-ten: #725DE1;
+  --game-traffic-light-color-multiplier: #57412E;
+
+  /* 1800+ */
+  --betting-grid-extra-extra-wide-scale: 0.74834;
+  /* 1512+ */
+  --betting-grid-extra-wide-scale: 0.801512;
+  /* 1366+ */
+  --betting-grid-media-larger-than-medium-wide-scale: 0.8628;
+  /* 1024+ */
+  --betting-grid-media-larger-than-wide-scale: 0.83217;
+
+  --game-duration-regular: var(--core-duration-pronounced);
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('@pp/core/src/fonts/Poppins-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('@pp/core/assets/promotions/fonts/Poppins-Bold.woff2') format('woff2');
+}
+
+@media (min-width: 1024px){
+  :root {
+    --game-traffic-light-background: rgba(18, 18, 18, 0.8);
+  }
+}

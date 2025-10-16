@@ -1,0 +1,23 @@
+.bonusText {
+  transform: translateX(1px);
+}
+
+.bonusText__value {
+  font-weight: bolder;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+@media(--core-media-larger-than-wide) {
+  .bonusText {
+    transform: translate(2px, 1px);
+  }
+}
+
+@media (--game-media-taller-device) {
+  .bonusText {
+    letter-spacing: 0.025em;
+    transform: translateX(2px) scale(0.61);
+    transform-origin: center top;
+  }
+}

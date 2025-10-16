@@ -1,0 +1,91 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as TrafficLightStories from './TrafficLight.stories';
+
+<Meta title="TrafficLight" />
+
+# Snakes and Ladders Traffic Light Behavior
+
+Traffic Light displays current state of the game. Traffic Light component receives it from `useGameStateSlice.currentStatus()`.
+Game state is updated by **GameCommunicationController**.
+
+Snakes and Ladders can exist in following states
+
+### SPINNING
+
+Trigger message: startDealing with bets placed
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.Spinning} />
+</div>
+
+### RESULT_1
+
+Trigger message: gameresult with rc=2101
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_1} />
+</div>
+
+### RESULT_2
+
+Trigger message: gameresult with rc=2102
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_2} />
+</div>
+
+### RESULT_5
+
+Trigger message: gameresult with rc=2103
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_5} />
+</div>
+
+### RESULT_10
+
+Trigger message: gameresult with rc=2104
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_10} />
+</div>
+
+### RESULT_TOTEM_ONE
+
+Trigger message: gameresult with rc=2105
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_TOTEM_ONE} />
+</div>
+
+### RESULT_TOTEM_TWO
+
+Trigger message: gameresult with rc=2106
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_TOTEM_TWO} />
+</div>
+
+### RESULT_BOARD_THREE
+
+Trigger message: gameresult with rc=2107
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_BOARD_THREE} />
+</div>
+
+### RESULT_BOARD_FIVE
+
+Trigger message: gameresult with rc=2108
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.RESULT_BOARD_FIVE} />
+</div>
+
+### MULTIPLIER
+
+Trigger message: bonusMultiplier with betSpot and multiplier values.
+
+<div style={{ width: '400px' }}>
+  <Story of={TrafficLightStories.MULTIPLIER} />
+</div>

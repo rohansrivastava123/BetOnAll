@@ -1,0 +1,23 @@
+@custom-media --game-media-larger-than-extra-wide (width >=1512px) and (height >=500px);
+
+@custom-media --game-media-smaller-than-height (height < 576px);
+
+@custom-media --game-media-smaller-than-land-height (height <=350px);
+
+@custom-media --game-media-extra-smaller-than-narrow (width <=320px);
+
+@custom-media --game-media-larger-than-grid-width (width > 320px);
+
+@custom-media --game-media-larger-than-narrow (width >= 360px);
+
+@custom-media --game-media-smaller-than-narrow (width < 360px);
+
+@custom-media --game-media-larger-than-600 (width >= 600px);
+
+@custom-media --game-media-smaller-than-600 (width < 600px);
+
+@custom-media --game-media-larger-than-extra-medium (width >= 900px);
+
+@custom-media --game-media-smaller-than-wide (width < 1024px);
+
+@custom-media --game-media-taller-device (orientation: portrait) and (height >= 760px) and (width <= 1023px);

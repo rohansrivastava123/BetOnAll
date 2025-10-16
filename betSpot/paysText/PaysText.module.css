@@ -1,0 +1,22 @@
+.paysText {
+  transform: translateX(1px);
+}
+
+.paysText__value {
+  font-weight: bolder;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+@media(--core-media-larger-than-wide) {
+  .paysText {
+    transform: translate(2px, 1px);
+  }
+}
+
+@media (--game-media-taller-device) {
+  .paysText {
+    transform: translate(2px, -1px) scale(0.63);
+    transform-origin: center top;
+  }
+}
